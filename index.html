@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Life OS</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F7F5;--tx:#202020;--t2:#777;--ac:#647C70;--card:#fff;--bd:#E8E8E4;--soft:#eef2ef;--red:#b4574b;--amb:#a8782f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#161715;--tx:#ececE8;--t2:#9a9a94;--ac:#8fb09f;--card:#1f201e;--bd:#2d2e2b;--soft:#262d29;--red:#d98578;--amb:#d4a85a;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#161715;--tx:#ececE8;--t2:#9a9a94;--ac:#8fb09f;--card:#1f201e;--bd:#2d2e2b;--soft:#262d29;--red:#d98578;--amb:#d4a85a;color-scheme:dark}
+html,body{height:100%;margin:0}
+*,*:before,*:after{box-sizing:inherit}
+body{background:var(--bg);color:var(--tx);font:16px/1.45 Figtree,system-ui,-apple-system,sans-serif;display:flex;flex-direction:column}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+button,input,select,textarea{font:inherit;color:inherit}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;overflow-x:auto;background:var(--card);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav a{flex:1 0 64px;text-align:center;text-decoration:none;color:var(--t2);padding:6px 2px;border-radius:12px;font-size:12px;font-weight:500;min-height:48px}
+nav a i{display:block;font-style:normal;font-size:20px;line-height:1.2}
+nav a.on{color:var(--ac);background:var(--soft)}
+nav h1{display:none}
+main{flex:1;width:100%;max-width:760px;margin:0 auto;padding:20px 16px 96px;overflow-x:hidden}
+@media(min-width:900px){nav{top:0;bottom:auto;width:220px;flex-direction:column;border-top:0;border-right:1px solid var(--bd);padding:24px 12px;gap:4px}
+nav h1{display:block;font-size:20px;margin:0 8px 18px}nav a{flex:none;text-align:left;display:flex;gap:10px;align-items:center;padding:10px 12px;font-size:15px;min-height:0}nav a i{display:inline;font-size:17px}
+main{margin-left:calc(220px + (100% - 220px - 760px)/2);margin-right:auto;padding-bottom:40px}}
+h2{font-size:26px;margin:0 0 2px;letter-spacing:-.4px}h3{margin:0 0 10px;font-size:17px}
+.sub{color:var(--t2);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h3{display:flex;justify-content:space-between;align-items:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.btn{border:1px solid var(--bd);background:var(--card);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px;font-weight:500}
+.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}.btn.d{color:var(--red)}
+.btn:focus-visible,.ck:focus-visible,a:focus-visible,.g:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}
+.row:first-of-type{border-top:0}
+.row.dn .g b{text-decoration:line-through;color:var(--t2)}
+.g{flex:1;min-width:0;cursor:pointer}.g b{display:block;font-weight:600;overflow-wrap:anywhere}.g small{color:var(--t2)}
+.ck{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--bd);background:none;cursor:pointer;color:#fff;font-weight:700}
+.dn .ck,.ck.on{background:var(--ac);border-color:var(--ac)}
+.ib{border:0;background:none;color:var(--t2);cursor:pointer;width:40px;height:40px;border-radius:10px}
+.tag{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--ac);font-weight:600}
+.tag.high{color:var(--amb)}.tag.urgent{color:var(--red)}
+.bar{height:8px;background:var(--soft);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ac)}
+.dots{display:flex;gap:6px}.dots button{width:30px;height:30px;border-radius:9px;border:1px solid var(--bd);background:none;cursor:pointer;font-size:11px;color:var(--t2)}
+.dots button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.empty{color:var(--t2);padding:6px 0}
+.big{font-size:34px;font-weight:700;letter-spacing:-1px}
+dialog{border:1px solid var(--bd);border-radius:18px;background:var(--card);color:var(--tx);width:min(440px,calc(100% - 24px));padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+label{display:block;font-size:13px;color:var(--t2);margin-bottom:12px}
+input,select,textarea{display:block;width:100%;margin-top4px;margin-top:4px;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.err{color:var(--red);min-height:20px;margin:0 0 8px}
+.acts{display:flex;gap:8px;justify-content:flex-end}
+textarea.json{height:140px;font:12px monospace}
+.fs{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.tm{font-size:72px;font-weight:700;letter-spacing:-2px;font-variant-numeric:tabular-nums;text-align:center}
+.seg{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0}.seg .btn.on{background:var(--soft);border-color:var(--ac);color:var(--ac)}
+.cols{display:flex;gap:8px;align-items:flex-end;height:110px}.cols div{flex:1;text-align:center;font-size:11px;color:var(--t2);display:flex;flex-direction:column;justify-content:flex-end;height:100%}.cols i{display:block;background:var(--ac);border-radius:6px 6px 0 0;min-height:2px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kv div{background:var(--soft);border-radius:12px;padding:10px;color:var(--t2);font-size:13px}.kv b{display:block;font-size:18px;color:var(--tx)}
+.pin{color:var(--amb)}
+</style></head><body>
+<nav aria-label="Main"><h1>Life OS</h1>
+<a href="#today"><i>◐</i>Today</a><a href="#planner"><i>☑</i>Planner</a><a href="#habits"><i>↻</i>Habits</a><a href="#focus"><i>◔</i>Focus</a><a href="#money"><i>₨</i>Finance</a><a href="#goals"><i>◎</i>Goals</a><a href="#notes"><i>✎</i>Notes</a><a href="#prefs"><i>⚙</i>Settings</a></nav>
+<main id="m"></main>
+<script>
+const $=s=>document.querySelector(s),M=$('#m');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TD=()=>iso(new Date()),ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return iso(d)};
+const PR={low:'Low',med:'Medium',high:'High',urgent:'Urgent'},PO={urgent:0,high:1,med:2,low:3},CATS=['Personal','Study','Work','Health','Home'];
+const pref=(k,v)=>{try{if(v===undefined)return localStorage.getItem('los_'+k);localStorage.setItem('los_'+k,v)}catch(e){}};
+const ST=['tasks','habits','sessions','txs','goals','notes'];let db,S=Object.fromEntries(ST.map(k=>[k,[]]));
+const open=()=>new Promise((r,j)=>{const q=indexedDB.open('lifeos',2);q.onupgradeneeded=()=>ST.forEach(n=>{if(!q.result.objectStoreNames.contains(n))q.result.createObjectStore(n,{keyPath:'id',autoIncrement:true})});q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)});
+const tx=(s,m,f)=>new Promise((r,j)=>{const t=db.transaction(s,m),o=f(t.objectStore(s));t.oncomplete=()=>r(o&&o.result);t.onerror=()=>j(t.error)});
+const all=s=>tx(s,'readonly',o=>o.getAll()),put=(s,v)=>tx(s,'readwrite',o=>o.put(v)),del=(s,id)=>tx(s,'readwrite',o=>o.delete(id)),clr=s=>tx(s,'readwrite',o=>o.clear());
+async function load(){for(const k of ST)S[k]=await all(k)}
+function theme(){const t=pref('theme')||'system';if(t==='system')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=t}
+// dialogs
+function dlg(html,save,label){return new Promise(res=>{const d=document.createElement('dialog');d.innerHTML='<form method=dialog>'+html+'<p class=err></p><div class=acts><button type=button class=btn data-x>Cancel</button><button class="btn p">'+(label||'Save')+'</button></div></form>';document.body.append(d);d.showModal();const f=d.querySelector('form');
+d.querySelector('[data-x]').onclick=()=>d.close();d.onclose=()=>{d.remove();res()};
+f.onsubmit=async e=>{e.preventDefault();const o=Object.fromEntries(new FormData(f));const er=await save(o);if(er){d.querySelector('.err').textContent=er;return}d.close();await load();render()}})}
+const ask=(msg,yes)=>new Promise(res=>{const d=document.createElement('dialog');d.innerHTML='<p>'+esc(msg)+'</p><div class=acts><button class=btn data-n>Cancel</button><button class="btn d" data-y>'+(yes||'Delete')+'</button></div>';document.body.append(d);d.showModal();d.onclose=()=>{d.remove()};d.querySelector('[data-n]').onclick=()=>{d.close();res(false)};d.querySelector('[data-y]').onclick=()=>{d.close();res(true)}});
+const opt=(a,v)=>a.map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${l}</option>`).join('');
+function taskForm(t){t=t||{title:'',desc:'',date:TD(),start:'',end:'',pri:'med',cat:'Personal'};
+dlg(`<h3>${t.id?'Edit task':'New task'}</h3><label>Title<input name=title value="${esc(t.title)}" maxlength=120></label><label>Notes<textarea name=desc rows=2>${esc(t.desc)}</textarea></label><div class=two><label>Date<input type=date name=date value="${t.date||''}"></label><label>Priority<select name=pri>${opt(Object.entries(PR),t.pri)}</select></label></div><div class=two><label>Start<input type=time name=start value="${t.start||''}"></label><label>End<input type=time name=end value="${t.end||''}"></label></div><label>Category<select name=cat>${opt(CATS.map(c=>[c,c]),t.cat)}</select></label>`,async f=>{
+if(!f.title.trim())return'Give the task a title.';if(f.start&&f.end&&f.end<=f.start)return'End time must be after the start time.';await put('tasks',{...t,...f,title:f.title.trim()})})}
+function habitForm(h){h=h||{name:'',log:[]};dlg(`<h3>${h.id?'Edit habit':'New habit'}</h3><label>Habit name<input name=name value="${esc(h.name)}" maxlength=60 placeholder="e.g. Read 20 minutes"></label><p class=sub>Habits repeat every day.</p>`,async f=>{if(!f.name.trim())return'Give the habit a name.';await put('habits',{...h,name:f.name.trim(),log:h.log})})}
+async function delItem(s,id,name){if(await ask('Delete “'+name+'”? This can’t be undone.')){await del(s,id);await load();render()}}
+// logic
+const streak=h=>{let n=0,i=h.log.includes(TD())?0:1;while(h.log.includes(ago(i))){n++;i++}return n};
+const pct=h=>Math.round(100*Array.from({length:30},(_,i)=>h.log.includes(ago(i))).filter(Boolean).length/30);
+const cmp=(a,b)=>(a.date||'9').localeCompare(b.date||'9')||(a.start||'99').localeCompare(b.start||'99')||PO[a.pri]-PO[b.pri];
+function taskRow(t){return`<div class="row ${t.done?'dn':''}"><button class=ck data-a=tt data-id=${t.id} aria-label="Mark ${t.done?'not done':'done'}">${t.done?'✓':''}</button><div class=g tabindex=0 data-a=et data-id=${t.id}><b>${esc(t.title)}</b><small>${[t.start?t.start+(t.end?'–'+t.end:''):'',t.cat,t.date&&t.date!==TD()?t.date:''].filter(Boolean).map(esc).join(', ')}</small></div><span class="tag ${t.pri}">${PR[t.pri]}</span><button class=ib data-a=dt data-id=${t.id} aria-label="Delete task">✕</button></div>`}
+const list=(a,e)=>a.length?a.map(taskRow).join(''):`<p class=empty>${e}</p>`;
+function habitDots(h){return`<div class=dots>${[6,5,4,3,2,1,0].map(i=>{const d=ago(i),dt=new Date(d+'T00:00');return`<button class="${h.log.includes(d)?'on':''}" data-a=th data-id=${h.id} data-d=${d} aria-label="${d}" aria-pressed="${h.log.includes(d)}">${'SMTWTFS'[dt.getDay()]}</button>`}).join('')}</div>`}
+const V={
+today(){const n=new Date(),hr=n.getHours(),g=hr<12?'Good morning':hr<18?'Good afternoon':'Good evening',nm=pref('name'),td=TD(),
+tt=S.tasks.filter(t=>t.date===td),done=tt.filter(t=>t.done).length,pend=S.tasks.filter(t=>!t.done&&t.date&&t.date<=td).sort(cmp),
+now=String(hr).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0'),
+nx=pend.filter(t=>t.date===td&&t.start).sort(cmp).find(t=>t.start>=now)||pend.find(t=>t.date===td),
+pri=pend.filter(t=>PO[t.pri]<2),hd=S.habits.filter(h=>h.log.includes(td)).length,p=tt.length?Math.round(100*done/tt.length):0;
+return`<h2>${g}${nm?', '+esc(nm):''}</h2><p class=sub>${n.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
+<div class=chips><button class="btn p" data-a=nt>Add task</button><button class=btn data-a=nh>Add habit</button></div>
+<div class=card><h3>Today’s progress</h3><div class=big>${done}/${tt.length}</div><div class=bar><i style="width:${p}%"></i></div><small class=sub>${pend.length} task${pend.length==1?'':'s'} remaining. ${hd} of ${S.habits.length} habits done.</small></div>
+<div class=card><h3>Next up</h3>${nx?taskRow(nx):'<p class=empty>Nothing scheduled. Add a task with a start time and it will show here.</p>'}</div>
+<div class=card><h3>Priorities</h3>${list(pri,'No high-priority tasks are due. Nice.')}</div>
+<div class=card><h3>Habits</h3>${S.habits.length?S.habits.map(h=>`<div class=row><button class="ck ${h.log.includes(td)?'on':''}" data-a=th data-id=${h.id} data-d=${td} aria-label="Toggle ${esc(h.name)}">${h.log.includes(td)?'✓':''}</button><div class=g><b>${esc(h.name)}</b><small>${streak(h)}-day streak</small></div></div>`).join(''):'<p class=empty>Add a habit to track it daily.</p>'}</div>`},
+planner(){const td=TD(),a=[...S.tasks].sort(cmp),o=a.filter(t=>!t.done&&t.date&&t.date<td),T=a.filter(t=>!t.done&&t.date===td),u=a.filter(t=>!t.done&&t.date>td),s=a.filter(t=>!t.done&&!t.date),d=a.filter(t=>t.done);
+return`<h2>Daily Planner</h2><p class=sub>Tap a task to edit it.</p><div class=chips><button class="btn p" data-a=nt>Add task</button></div>
+${o.length?`<div class=card><h3 style="color:var(--red)">Overdue</h3>${list(o)}</div>`:''}
+<div class=card><h3>Today</h3>${list(T,'No tasks for today. Add one to get started.')}</div>
+<div class=card><h3>Upcoming</h3>${list(u,'Nothing coming up.')}</div>
+${s.length?`<div class=card><h3>No date</h3>${list(s)}</div>`:''}
+${d.length?`<div class=card><h3>Completed (${d.length})</h3>${list(d)}</div>`:''}`},
+habits(){return`<h2>Habits</h2><p class=sub>Tap a day to mark it done or undo it.</p><div class=chips><button class="btn p" data-a=nh>Add habit</button></div>
+${S.habits.length?S.habits.map(h=>`<div class=card><h3>${esc(h.name)}<span><button class=ib data-a=eh data-id=${h.id} aria-label="Edit habit">✎</button><button class=ib data-a=dh data-id=${h.id} aria-label="Delete habit">✕</button></span></h3>${habitDots(h)}<div class=bar><i style="width:${pct(h)}%"></i></div><small class=sub>${streak(h)}-day streak, ${pct(h)}% of the last 30 days</small></div>`).join(''):'<div class=card><p class=empty>No habits yet. Start with one small daily habit, like drinking water or reading.</p></div>'}`},
+prefs(){const t=pref('theme')||'system';return`<h2>Settings</h2><p class=sub>Everything is stored on this device only.</p>
+<div class=card><h3>Profile</h3><label>Display name<input id=nm value="${esc(pref('name')||'')}" maxlength=40></label><label>Theme<select id=th>${opt([['system','Match device'],['light','Light'],['dark','Dark']],t)}</select></label></div>
+<div class=card><h3>Backup and restore</h3><p class=sub>Your data does not sync between iPhone and laptop. To move it, export here, then paste the text into Import on the other device.</p>
+<textarea id=js class=json aria-label="Backup JSON" placeholder="Export fills this box. To import, paste a backup here."></textarea>
+<div class=chips style="margin:10px 0 0"><button class=btn data-a=ex>Export</button><button class=btn data-a=cp>Copy</button><button class=btn data-a=im>Import</button><label class=btn style="margin:0">Choose file<input type=file id=fl accept=".json,application/json" hidden></label></div><p class=sub id=msg role=status></p></div>
+<div class=card><h3>Danger zone</h3><button class="btn d" data-a=rs>Erase all data</button></div>`}};
+const NL=String.fromCharCode(10),sum=a=>a.reduce((s,t)=>s+t.amt,0),money=n=>'Rs. '+Math.round(n).toLocaleString('en-PK'),FM={o:0},nq={q:''};
+const CAT0=['Food','Petrol','Transport','Education','Shopping','Entertainment','Bills','Health','Other'],cats=()=>{try{return[...CAT0,...JSON.parse(pref('cats')||'[]')]}catch(e){return CAT0}};
+const mk=()=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+FM.o);return iso(d).slice(0,7)},mlabel=m=>new Date(m+'-01T00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'});
+const txRow=t=>`<div class=row><div class=g tabindex=0 data-a=etx data-id=${t.id}><b>${esc(t.desc||t.cat)}</b><small>${[t.date,t.cat,t.method].map(esc).join(', ')}</small></div><b style='color:${t.type==='in'?'var(--ac)':'var(--tx)'}'>${t.type==='in'?'+':'−'}${money(t.amt)}</b><button class=ib data-a=dtx data-id=${t.id} aria-label='Delete transaction'>✕</button></div>`;
+function txForm(t){t=t||{type:'out',amt:'',cat:'Food',date:TD(),method:'Cash',desc:''};dlg(`<h3>${t.id?'Edit':'Add'} transaction</h3><div class=two><label>Type<select name=type>${opt([['out','Expense'],['in','Income']],t.type)}</select></label><label>Amount (Rs.)<input name=amt type=number min=0 step=any inputmode=decimal value='${t.amt}'></label></div><div class=two><label>Category<select name=cat>${opt(cats().map(c=>[c,c]),t.cat)}</select></label><label>Date<input type=date name=date value='${t.date}'></label></div><label>New category (optional)<input name=nc maxlength=30></label><label>Payment method<select name=method>${opt(['Cash','Card','Bank transfer','Mobile wallet','Other'].map(c=>[c,c]),t.method)}</select></label><label>Description<input name=desc maxlength=100 value='${esc(t.desc)}'></label>`,async f=>{const a=+f.amt;if(!(a>0))return'Enter an amount greater than 0.';if(!f.date)return'Pick a date.';let c=f.cat;const nc=f.nc.trim();if(nc){c=nc;if(!cats().includes(nc))pref('cats',JSON.stringify([...cats().slice(CAT0.length),nc]))}delete f.nc;await put('txs',{...t,...f,amt:a,cat:c})})}
+V.money=()=>{const m=mk(),tx=S.txs.filter(t=>t.date.startsWith(m)),inc=sum(tx.filter(t=>t.type==='in')),ex=tx.filter(t=>t.type==='out'),exp=sum(ex),bud=+pref('budget')||0,by={};ex.forEach(t=>by[t.cat]=(by[t.cat]||0)+t.amt);const mx=Math.max(1,...Object.values(by)),six=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()+FM.o-5+i);const k=iso(d).slice(0,7);return[k,sum(S.txs.filter(t=>t.type==='out'&&t.date.startsWith(k)))]}),m6=Math.max(1,...six.map(x=>x[1]));
+return`<h2>Finance</h2><p class=sub>Amounts are in Pakistani rupees. Nothing connects to a bank.</p><div class=chips><button class='btn p' data-a=ntx>Add transaction</button><button class=btn data-a=bud>Set monthly limit</button></div><div class=seg><button class=btn data-a=mp aria-label='Previous month'>‹</button><b style='align-self:center'>${mlabel(m)}</b><button class=btn data-a=mn aria-label='Next month'>›</button></div>
+<div class=card><div class=kv><div><b>${money(inc)}</b>Income</div><div><b>${money(exp)}</b>Expenses</div><div><b style='color:${bud&&exp>bud?'var(--red)':'var(--tx)'}'>${bud?money(bud-exp):'–'}</b>${bud?'Left of '+money(bud):'No limit set'}</div><div><b>${money(inc-exp)}</b>Savings (income minus expenses)</div></div>${bud?`<div class=bar><i style='width:${Math.min(100,100*exp/bud)}%;${exp>bud?'background:var(--red)':''}'></i></div>`:''}</div>
+<div class=card><h3>Spending by category</h3>${Object.entries(by).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div><small>${esc(c)}, ${money(v)}</small><div class=bar><i style='width:${100*v/mx}%'></i></div></div>`).join('')||'<p class=empty>No expenses this month.</p>'}</div>
+<div class=card><h3>Spending, last 6 months</h3><div class=cols>${six.map(([k,v])=>`<div><i style='height:${100*v/m6}%'></i>${k.slice(5)}</div>`).join('')}</div></div>
+<div class=card><h3>Transactions</h3>${tx.length?[...tx].sort((a,b)=>b.date.localeCompare(a.date)).map(txRow).join(''):'<p class=empty>Nothing recorded this month. Add your first income or expense.</p>'}</div>`};
+const gp=g=>g.target>0?Math.min(100,Math.round(100*g.cur/g.target)):g.ms.length?Math.round(100*g.ms.filter(m=>m.d).length/g.ms.length):0;
+function goalForm(g){g=g||{title:'',desc:'',cat:'Personal',deadline:'',target:'',cur:0,unit:'',ms:[]};dlg(`<h3>${g.id?'Edit goal':'New goal'}</h3><label>Goal<input name=title maxlength=120 value='${esc(g.title)}'></label><label>Description<textarea name=desc rows=2>${esc(g.desc)}</textarea></label><div class=two><label>Category<select name=cat>${opt(CATS.map(c=>[c,c]),g.cat)}</select></label><label>Deadline<input type=date name=deadline value='${g.deadline||''}'></label></div><div class=two><label>Target number (optional)<input type=number name=target min=0 step=any value='${g.target||''}'></label><label>Unit<input name=unit maxlength=20 value='${esc(g.unit)}' placeholder='Rs., chapters'></label></div><label>Progress so far<input type=number name=cur min=0 step=any value='${g.cur||0}'></label><label>Milestones (one per line)<textarea name=ms rows=3>${esc(g.ms.map(m=>m.t).join(NL))}</textarea></label>`,async f=>{if(!f.title.trim())return'Give the goal a title.';const old=g.ms,ms=f.ms.split(NL).map(s=>s.trim()).filter(Boolean).map(t=>({t,d:!!old.find(o=>o.t===t&&o.d)}));await put('goals',{...g,...f,title:f.title.trim(),target:+f.target||0,cur:+f.cur||0,ms})})}
+const gcard=g=>{const p=gp(g),od=p<100&&g.deadline&&g.deadline<TD();return`<div class=card><h3><span class=g>${esc(g.title)}</span><span><button class=ib data-a=eg data-id=${g.id} aria-label='Edit goal'>✎</button><button class=ib data-a=dg data-id=${g.id} aria-label='Delete goal'>✕</button></span></h3>${g.desc?`<p class=sub style='margin:0 0 8px'>${esc(g.desc)}</p>`:''}<span class=tag>${esc(g.cat)}</span>${g.deadline?` <span class='tag ${od?'urgent':''}'>${od?'Overdue, ':'Due '}${g.deadline}</span>`:''}<div class=bar><i style='width:${p}%'></i></div><small class=sub>${p}%${g.target>0?`, ${g.cur} of ${g.target} ${esc(g.unit)}`:''}</small>${g.ms.map((m,i)=>`<div class='row ${m.d?'dn':''}'><button class=ck data-a=gm data-id=${g.id} data-i=${i} aria-label='Toggle milestone'>${m.d?'✓':''}</button><div class=g><b>${esc(m.t)}</b></div></div>`).join('')}</div>`};
+V.goals=()=>{const a=S.goals,dn=a.filter(g=>gp(g)>=100),od=a.filter(g=>gp(g)<100&&g.deadline&&g.deadline<TD()),ac=a.filter(g=>!dn.includes(g)&&!od.includes(g)),sec=(t,l)=>l.length?`<h3 style='margin:18px 0 10px'>${t} (${l.length})</h3>${l.map(gcard).join('')}`:'';return`<h2>Goals</h2><p class=sub>Set a target number, a deadline, milestones, or all three.</p><div class=chips><button class='btn p' data-a=ng>Add goal</button></div>${a.length?sec('Active',ac)+sec('Overdue',od)+sec('Completed',dn):'<div class=card><p class=empty>No goals yet. Try a target like 50000 Rs. saved, or milestones for learning web development.</p></div>'}`};
+const noteList=()=>{const q=nq.q.toLowerCase(),a=S.notes.filter(n=>[n.title,n.body,n.cat,(n.tags||[]).join(' ')].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.pin?1:0)-(a.pin?1:0)||b.at-a.at);return a.length?a.map(n=>`<div class=card><h3><span class=g tabindex=0 data-a=en data-id=${n.id}>${n.pin?'<span class=pin>★ </span>':''}${esc(n.title||'Untitled')}</span><button class=ib data-a=pin data-id=${n.id} aria-label='Pin note'>${n.pin?'★':'☆'}</button></h3>${n.body.split(NL).slice(0,8).map((l,i)=>l.startsWith('[ ] ')||l.startsWith('[x] ')?`<div class=row><button class='ck ${l[1]==='x'?'on':''}' data-a=nck data-id=${n.id} data-i=${i} aria-label='Toggle item'>${l[1]==='x'?'✓':''}</button><div class=g>${esc(l.slice(4))}</div></div>`:`<div>${esc(l)}</div>`).join('')}<div style='margin-top:8px'><span class=tag>${esc(n.cat)}</span> ${(n.tags||[]).map(t=>`<span class=tag>#${esc(t)}</span>`).join(' ')}</div></div>`).join(''):`<p class=empty>${S.notes.length?'No notes match your search.':'No notes yet. Capture a thought or start a checklist.'}</p>`};
+V.notes=()=>`<h2>Notes</h2><p class=sub>Start a line with [ ] to make a checklist item.</p><div class=chips><button class='btn p' data-a=nn>New note</button></div><label>Search<input id=ns type=search value='${esc(nq.q)}' placeholder='Title, text or tags'></label><div id=nl>${noteList()}</div>`;
+function noteEd(n){n=n||{title:'',body:'',tags:[],cat:'General',pin:false,at:0};let tm,gone=false;const d=document.createElement('dialog');d.innerHTML=`<label>Title<input id=n1 maxlength=100 value='${esc(n.title)}'></label><label>Note<textarea id=n2 rows=9>${esc(n.body)}</textarea></label><div class=two><label>Tags, comma separated<input id=n3 value='${esc((n.tags||[]).join(', '))}'></label><label>Category<input id=n4 maxlength=30 value='${esc(n.cat)}'></label></div><p class=sub id=n5>Changes save automatically.</p><div class=acts>${n.id?`<button class='btn d' data-del>Delete</button>`:''}<button class='btn p' data-x>Done</button></div>`;document.body.append(d);d.showModal();
+const save=async()=>{if(gone)return;n.title=d.querySelector('#n1').value;n.body=d.querySelector('#n2').value;n.tags=d.querySelector('#n3').value.split(',').map(s=>s.trim()).filter(Boolean);n.cat=d.querySelector('#n4').value.trim()||'General';if(!n.title.trim()&&!n.body.trim())return;n.at=Date.now();n.id=await put('notes',n);const s=d.querySelector('#n5');if(s)s.textContent='Saved'};
+d.oninput=()=>{clearTimeout(tm);tm=setTimeout(save,400)};d.querySelector('[data-x]').onclick=()=>d.close();const dl=d.querySelector('[data-del]');if(dl)dl.onclick=async()=>{if(await ask('Delete this note? This can’t be undone.')){gone=true;await del('notes',n.id);d.close()}};d.onclose=async()=>{clearTimeout(tm);await save();d.remove();await load();render()}}
+const F={mode:'focus',run:false,end:0,left:0,full:false,msg:''},FD=()=>({focus:+pref('fm')||25,short:+pref('sm')||5,long:+pref('lm')||15}),fl=()=>F.run?Math.max(0,Math.round((F.end-Date.now())/1000)):F.left,mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function fset(m){F.mode=m;F.run=false;F.left=FD()[m]*60}fset('focus');
+function beep(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);g.gain.value=.15;o.frequency.value=880;o.start();o.stop(c.currentTime+.6)}catch(e){}try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}
+async function fdone(){const m=F.mode;F.run=false;if(m==='focus')await put('sessions',{date:TD(),mins:FD().focus,at:Date.now()});F.msg=m==='focus'?'Focus session complete. Take a break.':'Break over. Ready for the next session?';fset(m==='focus'?'short':'focus');beep();try{if('Notification' in window&&Notification.permission==='granted')new Notification('Life OS',{body:F.msg})}catch(e){}await load();render()}
+setInterval(()=>{if(F.run){const l=fl(),e=$('#tm');if(e)e.textContent=mmss(l);if(l<=0)fdone()}},500);
+V.focus=()=>{const td=TD(),ss=S.sessions,tm=ss.filter(s=>s.date===td).reduce((a,s)=>a+s.mins,0),tot=ss.reduce((a,s)=>a+s.mins,0),goal=+pref('fg')||120,fd=FD(),L={focus:'Focus',short:'Short break',long:'Long break'},ctl=`<div class=tm id=tm>${mmss(fl())}</div><div class=seg>${Object.keys(L).map(k=>`<button class='btn ${F.mode===k?'on':''}' data-a=fm data-k=${k}>${L[k]}</button>`).join('')}</div><div class=seg><button class='btn p' data-a=fs>${F.run?'Pause':'Start'}</button><button class=btn data-a=fr>Reset</button></div>`;
+if(F.full)return`<div class=fs>${ctl}<button class=btn data-a=ff>Exit full screen</button></div>`;
+return`<h2>Focus</h2><p class=sub>${F.msg||'Pick a mode and press Start.'}</p><div class=card>${ctl}<div class=seg><button class=btn data-a=ff>Full screen</button></div><small class=sub>On iPhone the alert may only appear when you reopen the tab. The timer uses the clock, so the time stays accurate.</small></div>
+<div class=card><h3>Today</h3><div class=bar><i style='width:${Math.min(100,100*tm/goal)}%'></i></div><small class=sub>${tm} of ${goal} min goal</small><div class=kv style='margin-top:10px'><div><b>${tm} min</b>Today</div><div><b>${(tot/60).toFixed(1)} h</b>All time</div></div></div>
+<div class=card><h3>Durations (minutes)</h3><div class=two><label>Focus<input type=number min=1 max=180 data-p=fm value='${fd.focus}'></label><label>Short break<input type=number min=1 max=60 data-p=sm value='${fd.short}'></label></div><div class=two><label>Long break<input type=number min=1 max=90 data-p=lm value='${fd.long}'></label><label>Daily goal<input type=number min=1 max=900 data-p=fg value='${goal}'></label></div></div>
+<div class=card><h3>Recent sessions</h3>${ss.length?[...ss].sort((a,b)=>b.at-a.at).slice(0,8).map(s=>`<div class=row><div class=g><b>${s.mins} min</b><small>${s.date}</small></div></div>`).join(''):'<p class=empty>No sessions yet. Finish a focus timer and it will appear here.</p>'}</div>`};
+const t0=V.today;V.today=()=>{const td=TD(),m=td.slice(0,7),mins=S.sessions.filter(s=>s.date===td).reduce((a,s)=>a+s.mins,0),exp=sum(S.txs.filter(t=>t.type==='out'&&t.date.startsWith(m))),bud=+pref('budget')||0,ag=S.goals.filter(g=>gp(g)<100).slice(0,3);return t0()+`<div class=card><h3>Finance this month<a class=tag href='#money'>Open</a></h3><b>${money(exp)}</b> spent${bud?', '+money(bud-exp)+' left of your limit':''}.<div class=chips style='margin:10px 0 0'><button class='btn p' data-a=ntx>Add expense</button></div></div><div class=card><h3>Goals<a class=tag href='#goals'>Open</a></h3>${ag.length?ag.map(g=>`<div><small>${esc(g.title)}, ${gp(g)}%</small><div class=bar><i style='width:${gp(g)}%'></i></div></div>`).join(''):'<p class=empty>No active goals yet.</p>'}</div><div class=card><h3>Focus</h3><p class=sub style='margin:0 0 10px'>${mins} min focused today.</p><a class='btn p' href='#focus' style='display:inline-block;text-decoration:none'>Start focus session</a></div><div class=card><h3>Quick note</h3><input id=qc placeholder='Capture a thought' maxlength=200><div class=acts style='margin-top:8px'><button class=btn data-a=qc>Save note</button></div></div>`};
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=+b.dataset.id,f=s=>S[s].find(x=>x.id===id);
+switch(a){case'fm':fset(b.dataset.k);F.msg='';render();break;case'fs':if(F.run){F.left=fl();F.run=false}else{if(F.left<=0)fset(F.mode);F.end=Date.now()+F.left*1000;F.run=true;F.msg='';try{if('Notification' in window&&Notification.permission==='default')Notification.requestPermission()}catch(x){}}render();break;case'fr':fset(F.mode);render();break;case'ff':F.full=!F.full;render();break;
+case'ntx':txForm();break;case'etx':txForm(f('txs'));break;case'dtx':{const t=f('txs');delItem('txs',id,t.desc||t.cat)}break;case'mp':FM.o--;render();break;case'mn':FM.o++;render();break;
+case'bud':dlg(`<h3>Monthly spending limit</h3><label>Limit (Rs.)<input name=b type=number min=0 step=any value='${pref('budget')||''}'></label>`,async x=>{if(+x.b<0)return'The limit can’t be negative.';pref('budget',x.b)});break;
+case'ng':goalForm();break;case'eg':goalForm(f('goals'));break;case'dg':{const g=f('goals');delItem('goals',id,g.title)}break;case'gm':{const g=f('goals'),i=+b.dataset.i;g.ms[i].d=!g.ms[i].d;await put('goals',g);render()}break;
+case'nn':noteEd();break;case'en':noteEd(f('notes'));break;case'pin':{const n=f('notes');n.pin=!n.pin;await put('notes',n);render()}break;case'nck':{const n=f('notes'),L=n.body.split(NL),i=+b.dataset.i;L[i]=(L[i].startsWith('[ ]')?'[x]':'[ ]')+L[i].slice(3);n.body=L.join(NL);await put('notes',n);render()}break;
+case'qc':{const v=$('#qc').value.trim();if(!v)return;await put('notes',{title:v.slice(0,50),body:v,tags:[],cat:'General',pin:false,at:Date.now()});await load();render()}break}});
+document.addEventListener('change',e=>{const p=e.target.dataset.p;if(p){pref(p,Math.max(1,Math.min(900,+e.target.value||1)));if(!F.run)fset(F.mode);render()}});
+document.addEventListener('input',e=>{if(e.target.id==='ns'){nq.q=e.target.value;$('#nl').innerHTML=noteList()}});
+function render(){const v=V[location.hash.slice(1)]?location.hash.slice(1):'today';M.innerHTML=V[v]();document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));if(render.v!==v)window.scrollTo(0,0);render.v=v}
+const msg=t=>{const m=$('#msg');if(m)m.textContent=t};
+async function imp(txt){try{const o=JSON.parse(txt);if(!Array.isArray(o.tasks)||!Array.isArray(o.habits))throw 0;if(!await ask('Importing replaces everything currently stored on this device. Continue?','Import'))return;for(const k of ST){await clr(k);for(const r of o[k]||[])await put(k,r)}if(o.name)pref('name',o.name);await load();render();msg('Imported.')}catch(e){msg('That isn’t a valid Life OS backup.')}}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=+b.dataset.id,t=S.tasks.find(x=>x.id===id),h=S.habits.find(x=>x.id===id);
+if(a==='nt')taskForm();else if(a==='et')taskForm(t);else if(a==='nh')habitForm();else if(a==='eh')habitForm(h);
+else if(a==='tt'){t.done=!t.done;t.doneAt=t.done?new Date().toISOString():null;await put('tasks',t);render()}
+else if(a==='th'){const d=b.dataset.d;h.log=h.log.includes(d)?h.log.filter(x=>x!==d):[...h.log,d];await put('habits',h);render()}
+else if(a==='dt')delItem('tasks',id,t.title);else if(a==='dh')delItem('habits',id,h.name);
+else if(a==='ex'){$('#js').value=JSON.stringify({app:'life-os',v:2,name:pref('name')||'',...Object.fromEntries(ST.map(k=>[k,S[k]]))},null,1);msg('Export ready. Copy it somewhere safe.')}
+else if(a==='cp'){const j=$('#js');j.select();try{await navigator.clipboard.writeText(j.value);msg('Copied.')}catch(x){msg('Press and hold the text to copy it.')}}
+else if(a==='im')imp($('#js').value);
+else if(a==='rs'&&await ask('Erase all tasks and habits on this device? Export a backup first if you might need it.','Erase everything')){for(const k of ST)await clr(k);await load();render()}});
+document.addEventListener('change',e=>{if(e.target.id==='nm')pref('name',e.target.value.trim());if(e.target.id==='th'){pref('theme',e.target.value);theme()}
+if(e.target.id==='fl'){const f=e.target.files[0];if(f){const r=new FileReader();r.onload=()=>imp(r.result);r.readAsText(f)}}});
+addEventListener('hashchange',render);
+(async()=>{theme();try{db=await open();await load()}catch(e){M.innerHTML='<div class=card><h3>Storage unavailable</h3><p>This browser is blocking local storage, so Life OS can’t save data. Turn off private browsing and reload.</p></div>';return}render()})();
+</script></body></html>
